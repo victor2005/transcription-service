@@ -5,17 +5,17 @@ import { Button } from "@/components/ui/button";
 import { TranscriptionForm } from "@/components/transcription/TranscriptionForm";
 
 const Index = () => {
-  const title = "AI Transcription Service | Upload audio or paste URL";
-  const description = "Fast, accurate AI transcription. Upload MP3/MP4 or paste a URL to get clean text in seconds.";
+  const title = "VidtoText - AI Video & Audio Transcription | YouTube, URL, Upload";
+  const description = "Transform videos and audio into text instantly. Support for YouTube, direct URLs, and file uploads with intelligent language detection.";
 
   const ld = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "AI Transcription Service",
+    name: "VidtoText - AI Transcription Service",
     description,
     areaServed: "Global",
     serviceType: "Automatic Speech Recognition",
-    provider: { "@type": "Organization", name: "Your Brand" },
+    provider: { "@type": "Organization", name: "VidtoText" },
   };
 
   return (
@@ -27,7 +27,7 @@ const Index = () => {
           <nav className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="size-8 rounded-md bg-gradient-to-tr from-[hsl(var(--brand))] to-[hsl(var(--brand-glow))] shadow-[var(--shadow-elegant)]" aria-hidden />
-              <span className="font-semibold">EchoScribe</span>
+              <span className="font-semibold">VidtoText</span>
             </div>
             <div className="flex items-center gap-3">
               <a href="#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Features</a>
@@ -40,8 +40,8 @@ const Index = () => {
         <main id="get-started" className="container mx-auto px-4">
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center py-10">
             <div>
-              <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">AI Transcription Service</h1>
-              <p className="mt-4 text-lg text-muted-foreground">Upload audio/video or paste a URL. Get clean, accurate transcripts with timestamps and speakers.</p>
+              <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">Video to Text in Seconds</h1>
+              <p className="mt-4 text-lg text-muted-foreground">Transform YouTube videos, audio files, or any media URL into accurate text transcripts with AI-powered language detection.</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button variant="hero" size="lg" asChild><a href="#form">Start transcribing</a></Button>
                 <Button variant="secondary" size="lg" asChild>
@@ -95,7 +95,7 @@ const Index = () => {
 
         <footer className="container mx-auto py-10 border-t">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} EchoScribe. All rights reserved.</p>
+            <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} VidtoText. All rights reserved.</p>
             <div className="flex gap-4 text-sm">
               <a href="#" className="text-muted-foreground hover:text-foreground">Privacy</a>
               <a href="#" className="text-muted-foreground hover:text-foreground">Terms</a>

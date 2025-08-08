@@ -1,73 +1,154 @@
-# Welcome to your Lovable project
+# VidtoText
 
-## Project info
+A modern AI-powered video and audio transcription service with intelligent language detection and routing. Transform YouTube videos, URLs, or local files into accurate text transcripts.
 
-**URL**: https://lovable.dev/projects/f7f2824e-2643-4bd4-af8a-accb3454785d
+## Features
 
-## How can I edit this code?
+### Frontend
+- Upload audio/video files (MP3, WAV, M4A, MP4, MOV, and more)
+- Paste YouTube URLs or direct media links
+- Clean, modern UI with real-time progress
+- Copy and download transcripts
+- Responsive design with dark theme
 
-There are several ways of editing your application.
+### Backend
+- **Intelligent Language Routing**:
+  - Asian languages (Chinese, Japanese, Korean) → SenseVoice
+  - English/European languages → Whisper
+- Automatic language detection
+- Support for 2GB file uploads
+- YouTube and direct URL support via yt-dlp
+- Ephemeral processing (no data stored)
 
-**Use Lovable**
+## Tech Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/f7f2824e-2643-4bd4-af8a-accb3454785d) and start prompting.
+### Frontend
+- React + TypeScript
+- Tailwind CSS + Shadcn/ui
+- Vite
+- React Query
 
-Changes made via Lovable will be committed automatically to this repo.
+### Backend
+- Flask + Flask-CORS
+- OpenAI Whisper
+- FunASR SenseVoice
+- yt-dlp
+- FFmpeg
 
-**Use your preferred IDE**
+## Getting Started
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
+- Node.js 18+
+- Python 3.10+
+- FFmpeg installed
+- 8GB+ RAM recommended
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Development Setup
 
-Follow these steps:
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/victor2005/whisperwave-transcribe.git
+   cd whisperwave-transcribe
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+2. **Backend Setup**
+   ```bash
+   cd backend
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   pip install -r requirements.txt
+   python app.py
+   ```
+   Backend runs on http://localhost:5000
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+3. **Frontend Setup** (in a new terminal)
+   ```bash
+   npm install  # or bun install
+   npm run dev  # or bun run dev
+   ```
+   Frontend runs on http://localhost:5173
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Production Build
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+**Frontend:**
+```bash
+npm run build
+# Files will be in dist/
 ```
 
-**Edit a file directly in GitHub**
+**Backend:**
+```bash
+cd backend
+gunicorn --worker-class gevent --workers 1 --bind 0.0.0.0:5000 app:app
+```
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Deployment
 
-**Use GitHub Codespaces**
+### Docker Deployment
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+1. **Backend:**
+   ```bash
+   cd backend
+   docker build -t vidtotext-backend .
+   docker run -p 5000:5000 vidtotext-backend
+   ```
 
-## What technologies are used for this project?
+2. **Frontend:**
+   - Build the frontend: `npm run build`
+   - Serve the `dist` folder with any static file server (nginx, Vercel, Netlify)
 
-This project is built with:
+### Environment Variables
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+**Backend:**
+```bash
+WHISPER_MODEL=small       # Options: tiny, base, small, medium, large
+SENSEVOICE_MODEL=iic/SenseVoiceSmall
+PRELOAD_MODELS=true
+PORT=5000
+```
 
-## How can I deploy this project?
+**Frontend:**
+```bash
+VITE_API_URL=http://localhost:5000  # Backend API URL
+```
 
-Simply open [Lovable](https://lovable.dev/projects/f7f2824e-2643-4bd4-af8a-accb3454785d) and click on Share -> Publish.
+## API Documentation
 
-## Can I connect a custom domain to my Lovable project?
+### POST /api/transcribe
 
-Yes, you can!
+**File Upload:**
+```bash
+curl -X POST http://localhost:5000/api/transcribe \
+  -F "file=@audio.mp3"
+```
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+**URL Transcription:**
+```bash
+curl -X POST http://localhost:5000/api/transcribe \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://www.youtube.com/watch?v=VIDEO_ID"}'
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+**Response:**
+```json
+{
+  "success": true,
+  "jobId": "abc123",
+  "text": "Transcribed text here...",
+  "language": "en",
+  "engine": "whisper",
+  "model": "whisper-small",
+  "title": "Video Title (for URLs)",
+  "status": "completed"
+}
+```
+
+## Performance
+
+- First request: 30-60s (model loading)
+- Subsequent requests: ~2-10s per minute of audio
+- Memory: 2-4GB depending on model size
+
+## License
+
+MIT
